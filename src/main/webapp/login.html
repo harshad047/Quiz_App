@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz App Login</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #4A90E2; /* Single calm blue */
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Floating quiz-themed shapes */
+    .shape {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+        color: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite;
+    }
+
+    /* Different sizes */
+    .shape.big { width: 140px; height: 140px; font-size: 3rem; }
+    .shape.medium { width: 100px; height: 100px; font-size: 2.2rem; }
+    .shape.small { width: 70px; height: 70px; font-size: 1.5rem; }
+
+    /* Positions & delays */
+    .shape:nth-child(1) { top: 12%; left: 10%; animation-delay: 0s; }
+    .shape:nth-child(2) { bottom: 15%; right: 12%; animation-delay: 2s; }
+    .shape:nth-child(3) { top: 70%; left: 25%; animation-delay: 4s; }
+    .shape:nth-child(4) { top: 40%; right: 15%; animation-delay: 1s; }
+    .shape:nth-child(5) { bottom: 25%; left: 5%; animation-delay: 3s; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+    /* Glassmorphism Login Card */
+    .login-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 40px 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        width: 350px;
+        color: white;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        z-index: 10;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        font-weight: 600;
+        font-size: 1.8rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    input:focus {
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 8px;
+        background: #ff6a88;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    a {
+        display: block;
+        margin-top: 20px;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    a:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+    .error {
+        color: #ff4d4d;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+    <!-- Floating quiz-themed shapes -->
+    <div class="shape big">❓</div>
+    <div class="shape medium">💡</div>
+    <div class="shape small">✏️</div>
+    <div class="shape medium">🏆</div>
+    <div class="shape small">❓</div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+        <h2>Login</h2>
+        <p class="error" id="errorMessage"></p>
+        <form action="login" method="post">
+            <input type="text" name="username" placeholder="Username" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+        </form>
+        <a href="register.html">Don't have an account? Register</a>
+    </div>
+
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "exists") {
+        document.getElementById("errorMessage").textContent = "User already exists.";
+    }
+    </script>
+</body>
+</html>
